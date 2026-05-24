@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Test: Los Bienes — Derecho Civil</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f1a;
+    --surface: #131726;
+    --surface2: #1a1f35;
+    --border: rgba(255,255,255,0.07);
+    --accent: #4f7eff;
+    --accent2: #a78bff;
+    --success: #34d399;
+    --error: #f87171;
+    --warning: #fbbf24;
+    --text: #e8eaf6;
+    --muted: #7b8ab8;
+    --glow: rgba(79,126,255,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    top: -40%;
+    left: -20%;
+    width: 70vw;
+    height: 70vw;
+    background: radial-gradient(circle, rgba(79,126,255,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: pulse 8s ease-in-out infinite;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    bottom: -30%;
+    right: -15%;
+    width: 55vw;
+    height: 55vw;
+    background: radial-gradient(circle, rgba(167,139,255,0.07) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    animation: pulse 11s ease-in-out infinite reverse;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.6; }
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  /* ─── HEADER ─── */
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.6s ease both;
+  }
+  .header .eyebrow {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    font-weight: 800;
+    line-height: 1.15;
+    background: linear-gradient(135deg, #fff 30%, var(--accent2) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header .subtitle {
+    color: var(--muted);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── PROGRESS BAR ─── */
+  .progress-wrap {
+    margin-bottom: 2rem;
+    animation: fadeIn 0.5s ease 0.2s both;
+  }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+    font-family: 'Syne', sans-serif;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+    transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+    box-shadow: 0 0 12px var(--glow);
+  }
+
+  /* ─── QUESTION CARD ─── */
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+    animation: slideUp 0.35s ease both;
+    position: relative;
+    overflow: hidden;
+  }
+  .question-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .q-type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.7rem;
+    font-family: 'Syne', sans-serif;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: rgba(79,126,255,0.1);
+    border: 1px solid rgba(79,126,255,0.25);
+    border-radius: 99px;
+    padding: 0.25rem 0.7rem;
+    margin-bottom: 1rem;
+  }
+  .q-type-badge.vf { color: var(--accent2); background: rgba(167,139,255,0.1); border-color: rgba(167,139,255,0.25); }
+
+  .q-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.72rem;
+    color: var(--muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .q-text {
+    font-size: 1.05rem;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  /* ─── OPTIONS ─── */
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+
+  .option-btn {
+    background: var(--surface2);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 0.9rem 1.2rem;
+    text-align: left;
+    cursor: pointer;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .option-btn .opt-letter {
+    width: 28px;
+    height: 28px;
+    min-width: 28px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--muted);
+    transition: all 0.2s ease;
+  }
+
+  .option-btn:hover:not(:disabled) {
+    border-color: var(--accent);
+    background: rgba(79,126,255,0.08);
+    transform: translateX(4px);
+    box-shadow: 0 0 0 3px rgba(79,126,255,0.08);
+  }
+  .option-btn:hover:not(:disabled) .opt-letter {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  .option-btn.correct {
+    border-color: var(--success);
+    background: rgba(52,211,153,0.1);
+    color: #fff;
+  }
+  .option-btn.correct .opt-letter {
+    background: var(--success);
+    color: #0d1a14;
+    border-color: var(--success);
+  }
+
+  .option-btn.wrong {
+    border-color: var(--error);
+    background: rgba(248,113,113,0.08);
+    color: var(--muted);
+  }
+  .option-btn.wrong .opt-letter {
+    background: var(--error);
+    color: #fff;
+    border-color: var(--error);
+  }
+
+  .option-btn.reveal-correct {
+    border-color: rgba(52,211,153,0.4);
+    background: rgba(52,211,153,0.05);
+  }
+  .option-btn.reveal-correct .opt-letter {
+    background: rgba(52,211,153,0.3);
+    color: var(--success);
+    border-color: var(--success);
+  }
+
+  .option-btn:disabled { cursor: not-allowed; }
+
+  /* ─── FEEDBACK ─── */
+  .feedback {
+    margin-top: 1rem;
+    padding: 1rem 1.2rem;
+    border-radius: 12px;
+    font-size: 0.88rem;
+    line-height: 1.55;
+    animation: fadeIn 0.3s ease;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct-fb {
+    background: rgba(52,211,153,0.08);
+    border: 1px solid rgba(52,211,153,0.25);
+    color: #86efac;
+  }
+  .feedback.wrong-fb {
+    background: rgba(248,113,113,0.07);
+    border: 1px solid rgba(248,113,113,0.2);
+    color: #fca5a5;
+  }
+  .feedback strong { color: #fff; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── NEXT BUTTON ─── */
+  .btn-next {
+    display: none;
+    width: 100%;
+    margin-top: 1.2rem;
+    padding: 0.95rem;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 20px rgba(79,126,255,0.3);
+    animation: fadeIn 0.3s ease;
+  }
+  .btn-next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(79,126,255,0.4);
+  }
+  .btn-next.show { display: block; }
+
+  /* ─── SCORE DISPLAY ─── */
+  .score-pill {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 0.4rem 1rem;
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    color: var(--text);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    z-index: 100;
+    animation: fadeIn 0.5s ease 0.4s both;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .score-pill .dot {
+    width: 7px; height: 7px;
+    background: var(--success);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--success);
+    animation: blink 1.5s ease infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.4} }
+
+  /* ─── RESULTS SCREEN ─── */
+  #results-screen {
+    display: none;
+    animation: fadeIn 0.5s ease both;
+  }
+
+  .results-hero {
+    text-align: center;
+    padding: 2.5rem 1rem;
+  }
+
+  .score-ring {
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 1.5rem;
+    position: relative;
+  }
+  .score-ring svg {
+    transform: rotate(-90deg);
+    width: 100%;
+    height: 100%;
+  }
+  .score-ring .ring-bg {
+    fill: none;
+    stroke: var(--surface2);
+    stroke-width: 10;
+  }
+  .score-ring .ring-fill {
+    fill: none;
+    stroke-width: 10;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1.2s cubic-bezier(0.4,0,0.2,1);
+  }
+  .score-ring .ring-text {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+  }
+  .score-ring .ring-text .score-number {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .score-ring .ring-text .score-denom {
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  .level-badge {
+    display: inline-block;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.4rem 1.4rem;
+    border-radius: 99px;
+    margin-bottom: 1rem;
+  }
+  .level-principiante { background: rgba(251,191,36,0.15); color: var(--warning); border: 1px solid rgba(251,191,36,0.3); }
+  .level-intermedio { background: rgba(79,126,255,0.15); color: var(--accent); border: 1px solid rgba(79,126,255,0.3); }
+  .level-avanzado { background: rgba(167,139,255,0.15); color: var(--accent2); border: 1px solid rgba(167,139,255,0.3); }
+  .level-experto { background: rgba(52,211,153,0.15); color: var(--success); border: 1px solid rgba(52,211,153,0.3); }
+
+  .results-hero h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+  }
+  .results-hero p { color: var(--muted); font-size: 0.9rem; }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 1rem;
+    text-align: center;
+  }
+  .stat-card .stat-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+  }
+  .stat-card .stat-label { color: var(--muted); font-size: 0.75rem; margin-top: 0.25rem; }
+  .stat-card.green .stat-val { color: var(--success); }
+  .stat-card.red .stat-val { color: var(--error); }
+  .stat-card.blue .stat-val { color: var(--accent); }
+
+  /* ─── REVIEW SECTION ─── */
+  .review-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .review-title::before {
+    content: '';
+    display: block;
+    width: 20px; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 99px;
+  }
+
+  .review-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 1rem;
+    border-left: 4px solid transparent;
+    transition: all 0.2s;
+  }
+  .review-item.correct-item { border-left-color: var(--success); }
+  .review-item.wrong-item { border-left-color: var(--error); }
+
+  .review-item .ri-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    margin-bottom: 0.7rem;
+  }
+  .ri-icon {
+    width: 24px; height: 24px; min-width: 24px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .ri-icon.ok { background: rgba(52,211,153,0.2); color: var(--success); }
+  .ri-icon.fail { background: rgba(248,113,113,0.2); color: var(--error); }
+
+  .ri-q {
+    font-size: 0.9rem;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--text);
+    flex: 1;
+  }
+  .ri-answer {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-top: 0.4rem;
+  }
+  .ri-answer .user-ans { color: var(--error); }
+  .ri-answer .correct-ans { color: var(--success); }
+  .ri-tip {
+    margin-top: 0.6rem;
+    font-size: 0.82rem;
+    color: #94a3b8;
+    background: rgba(255,255,255,0.03);
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+    border-left: 3px solid var(--accent);
+    line-height: 1.55;
+  }
+  .ri-congrats {
+    font-size: 0.82rem;
+    color: var(--success);
+    margin-top: 0.35rem;
+  }
+
+  .btn-restart {
+    display: block;
+    width: 100%;
+    margin-top: 2rem;
+    padding: 1rem;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 20px rgba(79,126,255,0.3);
+  }
+  .btn-restart:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(79,126,255,0.45);
+  }
+
+  /* ─── INTRO SCREEN ─── */
+  #intro-screen {
+    text-align: center;
+    padding: 3rem 1rem;
+    animation: fadeIn 0.5s ease both;
+  }
+  .intro-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    display: block;
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  #intro-screen h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 800;
+    margin-bottom: 0.8rem;
+  }
+  #intro-screen p {
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    max-width: 480px;
+    margin: 0 auto 2rem;
+  }
+
+  .info-chips {
+    display: flex;
+    gap: 0.75rem;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .chip {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 99px;
+    padding: 0.35rem 0.9rem;
+    font-size: 0.8rem;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .btn-start {
+    display: inline-block;
+    padding: 1rem 2.8rem;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+    color: #fff;
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 6px 30px rgba(79,126,255,0.35);
+    letter-spacing: 0.03em;
+  }
+  .btn-start:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 40px rgba(79,126,255,0.5);
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width: 500px) {
+    .app { padding: 1.2rem 1rem 3rem; }
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .stat-card:last-child { grid-column: 1 / -1; }
+    .question-card { padding: 1.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="score-pill" id="score-pill" style="display:none">
+  <span class="dot"></span>
+  <span id="score-display">0 / 0</span>
+</div>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">Derecho Civil · UC</div>
+    <h1>Test: Los Bienes</h1>
+    <div class="subtitle">Prof. Joel González Castillo</div>
+  </div>
+
+  <!-- INTRO SCREEN -->
+  <div id="intro-screen">
+    <span class="intro-icon">⚖️</span>
+    <h2>¿Listo para el test?</h2>
+    <p>Este test evalúa tu conocimiento sobre clasificación de bienes, derechos reales y personales, tradición, posesión, el Conservador de Bienes Raíces y más materias del apunte.</p>
+    <div class="info-chips">
+      <span class="chip">📝 20 preguntas</span>
+      <span class="chip">✅ Selección múltiple</span>
+      <span class="chip">🔀 Verdadero / Falso</span>
+      <span class="chip">💡 Feedback detallado</span>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">Comenzar Test</button>
+  </div>
+
+  <!-- QUIZ SCREEN -->
+  <div id="quiz-screen" style="display:none">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="q-counter">Pregunta 1 de 20</span>
+        <span id="q-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill" style="width:0%"></div>
+      </div>
+    </div>
+
+    <div class="question-card" id="question-card">
+      <div class="q-type-badge" id="q-badge">Selección múltiple</div>
+      <div class="q-number" id="q-number">Pregunta 1</div>
+      <div class="q-text" id="q-text"></div>
+      <div class="options" id="options-container"></div>
+      <div class="feedback" id="feedback"></div>
+      <button class="btn-next" id="btn-next" onclick="nextQuestion()">Siguiente pregunta →</button>
+    </div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="results-screen">
+    <div class="results-hero">
+      <div class="score-ring">
+        <svg viewBox="0 0 100 100">
+          <circle class="ring-bg" cx="50" cy="50" r="42"/>
+          <circle class="ring-fill" id="ring-fill" cx="50" cy="50" r="42"
+            stroke-dasharray="263.9" stroke-dashoffset="263.9"
+            stroke="url(#ringGrad)"/>
+          <defs>
+            <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4f7eff"/>
+              <stop offset="100%" stop-color="#a78bff"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="ring-text">
+          <div class="score-number" id="final-score-num">0</div>
+          <div class="score-denom" id="final-score-denom">de 20</div>
+        </div>
+      </div>
+      <div class="level-badge" id="level-badge">—</div>
+      <h2 id="result-title">—</h2>
+      <p id="result-msg">—</p>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card green">
+        <div class="stat-val" id="stat-correct">0</div>
+        <div class="stat-label">✅ Correctas</div>
+      </div>
+      <div class="stat-card red">
+        <div class="stat-val" id="stat-wrong">0</div>
+        <div class="stat-label">❌ Incorrectas</div>
+      </div>
+      <div class="stat-card blue">
+        <div class="stat-val" id="stat-pct">0%</div>
+        <div class="stat-label">📊 Porcentaje</div>
+      </div>
+    </div>
+
+    <div class="review-title">Revisión detallada</div>
+    <div id="review-container"></div>
+
+    <button class="btn-restart" onclick="restartQuiz()">🔄 Repetir test</button>
+  </div>
+
+</div>
+
+<script>
+const QUESTIONS = [
+  // ─── SELECCIÓN MÚLTIPLE ───
+  {
+    type: 'mc',
+    text: '¿Qué artículo del Código Civil chileno establece en qué consisten los bienes?',
+    options: ['Art. 565', 'Art. 577', 'Art. 582', 'Art. 700'],
+    correct: 0,
+    tip: 'El art. 565 señala que los bienes consisten en cosas corporales o incorporales, absteniéndose de definir "bien" por las discusiones doctrinarias entre quienes equiparan cosa y bien o los distinguen como género y especie.'
+  },
+  {
+    type: 'mc',
+    text: 'Los derechos reales de garantía (como la prenda e hipoteca) permiten utilizar la cosa:',
+    options: [
+      'Directamente, con uso y percepción de frutos',
+      'Indirectamente, por su valor de cambio para obtener el pago de una prestación incumplida',
+      'Solo mediante cesión a un tercero',
+      'Mediante el ejercicio del dominio pleno'
+    ],
+    correct: 1,
+    tip: 'A diferencia de los derechos reales de goce (dominio, usufructo), los de garantía como prenda e hipoteca no permiten usar directamente la cosa; funcionan mediante su eventual enajenación para satisfacer una deuda incumplida.'
+  },
+  {
+    type: 'mc',
+    text: '¿Cuál es la principal diferencia entre bienes consumibles y bienes fungibles?',
+    options: [
+      'Son conceptos idénticos y el Código los usa como sinónimos',
+      'Solo los fungibles pueden destruirse con el primer uso',
+      'Son caracteres independientes: puede haber bienes consumibles no fungibles (como una bebida exclusiva)',
+      'Los fungibles siempre son inmuebles'
+    ],
+    correct: 2,
+    tip: 'El art. 575 genera confusión en algunos autores, pero la doctrina distingue: consumibilidad se refiere a destrucción o enajenación con el primer uso; fungibilidad se refiere a equivalencia e intercambiabilidad. Un ejemplar único de una bebida artesanal es consumible pero no fungible.'
+  },
+  {
+    type: 'mc',
+    text: '¿Qué significa que el número de derechos reales sea "numerus clausus"?',
+    options: [
+      'Los particulares pueden crear libremente nuevos derechos reales',
+      'El número de derechos reales está cerrado: solo existen los que la ley establece',
+      'Hay un máximo de 5 derechos reales en el Código',
+      'Los derechos reales solo pueden existir sobre inmuebles'
+    ],
+    correct: 1,
+    tip: 'A diferencia de los derechos personales (que son infinitos según las voluntades de los particulares), los derechos reales son establecidos por la ley con carácter de orden público. El Código los enumera en el art. 577 y otros textos pueden añadir más (ej: derecho de aprovechamiento de aguas).'
+  },
+  {
+    type: 'mc',
+    text: 'Según el apunte, ¿cómo se efectúa la tradición del dominio de un bien inmueble?',
+    options: [
+      'Por entrega material de llaves',
+      'Por escritura pública ante notario',
+      'Por inscripción del título en el Registro del Conservador de Bienes Raíces',
+      'Por contrato de compraventa'
+    ],
+    correct: 2,
+    tip: 'El art. 686 del Código Civil dispone expresamente que la tradición del dominio de los bienes raíces se efectúa por la inscripción del título en el Registro del Conservador. También rige para usufructo, uso, habitación, censo e hipoteca sobre inmuebles.'
+  },
+  {
+    type: 'mc',
+    text: 'El Registro Conservatorio de Bienes Raíces chileno es, en cuanto a su tipo:',
+    options: [
+      'Real, de inscripciones y con legalidad garantizada',
+      'Personal, de inscripciones y sin legalidad garantizada',
+      'Real, de transcripciones y con legalidad garantizada',
+      'Personal, de transcripciones y sin legalidad garantizada'
+    ],
+    correct: 1,
+    tip: 'Nuestro sistema registral es personal (se organiza por nombres de personas, no por predios), de inscripciones (extractos o resúmenes de títulos, no copia íntegra) y no garantiza la propiedad ni la legalidad de los actos que se inscriben, a diferencia del sistema alemán o del Acta Torrens.'
+  },
+  {
+    type: 'mc',
+    text: '¿En qué Registro particular del Conservador se inscriben las hipotecas, los censos y el usufructo?',
+    options: [
+      'Registro de Propiedad',
+      'Registro de Hipotecas y Gravámenes',
+      'Registro de Interdicciones y Prohibiciones de Enajenar',
+      'El Repertorio'
+    ],
+    correct: 1,
+    tip: 'Según el art. 32 del Reglamento, el Registro de Hipotecas y Gravámenes incluye hipotecas, censos, usufructo, uso, habitación, fideicomisos, servidumbres y otros gravámenes. El Registro de Propiedad es para translaciones de dominio.'
+  },
+  {
+    type: 'mc',
+    text: 'La tradición de los derechos personales (créditos) se efectúa según el art. 699 C.C.:',
+    options: [
+      'Por inscripción en el Registro del Conservador',
+      'Por entrega del título (instrumento en que el crédito consta) hecha por el cedente al cesionario',
+      'Por escritura pública de cesión',
+      'Por notificación judicial al deudor'
+    ],
+    correct: 1,
+    tip: 'El art. 699 dispone que la tradición de los derechos personales se efectúa por la entrega del título, es decir, del instrumento en que el crédito consta. Para que produzca efectos respecto del deudor y terceros, además se requiere notificación al deudor o su aceptación (arts. 1902 y ss.).'
+  },
+  {
+    type: 'mc',
+    text: 'En la cesión de derechos hereditarios a título oneroso, el cedente responde:',
+    options: [
+      'De los bienes específicos que integran la herencia',
+      'Del pago de las deudas del causante',
+      'Únicamente de su calidad de heredero o asignatario',
+      'De que la cesión resulte un buen negocio'
+    ],
+    correct: 2,
+    tip: 'El art. 1909 es claro: quien cede a título oneroso un derecho de herencia sin especificar los efectos "no se hace responsable sino de su calidad de heredero o de legatario". La cesión es un acto aleatorio; si resulta mal negocio por exceso de deudas, el heredero no responde de ello.'
+  },
+  {
+    type: 'mc',
+    text: '¿Cuáles son los tres libros fundamentales del Conservador de Bienes Raíces?',
+    options: [
+      'Registro, Índice General y Repertorio',
+      'Registro de Propiedad, Registro de Hipotecas y Registro de Prohibiciones',
+      'Libreta de Ingresos, Actas Notariales y Registro',
+      'Índice Alfabético, Repertorio y Libro de Anotaciones'
+    ],
+    correct: 0,
+    tip: 'Los libros fundamentales son el Repertorio (libro de ingreso cronológico), el Registro (dividido en tres sub-registros: Propiedad, Hipotecas y Gravámenes, Interdicciones y Prohibiciones) y el Índice General. El Registro es el núcleo del sistema.'
+  },
+  {
+    type: 'mc',
+    text: 'Conforme al art. 582 del C.C., el dominio (propiedad):',
+    options: [
+      'Solo puede recaer sobre bienes corporales',
+      'Es el derecho real en una cosa corporal para gozar y disponer de ella arbitrariamente, no siendo contra ley o derecho ajeno',
+      'Confiere únicamente la facultad de uso, sin disposición',
+      'Solo puede ser titular una persona natural'
+    ],
+    correct: 1,
+    tip: 'El art. 582 define el dominio como el derecho real en cosa corporal para gozar y disponer de ella arbitrariamente, con los límites de la ley y el derecho ajeno. El art. 583 amplía la "especie de propiedad" a las cosas incorporales (ej: el usufructuario tiene propiedad de su derecho).'
+  },
+  {
+    type: 'mc',
+    text: 'Las tres facultades clásicas del dominio desde el Derecho romano son:',
+    options: [
+      'Inscripción, tradición y posesión',
+      'Uso, goce y disposición',
+      'Ocupación, accesión y prescripción',
+      'Reivindicación, usucapión y embargo'
+    ],
+    correct: 1,
+    tip: 'La concepción clásica del dominio reconoce: uso (utilizar la cosa), goce (percibir los frutos) y disposición (enajenar, transformar o destruir). El dominio puede fragmentarse: por ejemplo, quien entrega el usufructo retiene la nuda propiedad (disposición) y el usufructuario ejerce uso y goce.'
+  },
+
+  // ─── VERDADERO / FALSO ───
+  {
+    type: 'tf',
+    text: '¿Verdadero o Falso? Los derechos personales son en número limitado (numerus clausus), al igual que los derechos reales.',
+    options: ['Verdadero', 'Falso'],
+    correct: 1,
+    tip: 'FALSO. Son los derechos reales los que tienen numerus clausus (solo los que establece la ley). Los derechos personales son ilimitados: hay tantos como relaciones jurídicas puedan crear los particulares mediante sus convenios.'
+  },
+  {
+    type: 'tf',
+    text: '¿Verdadero o Falso? Según la Ley del Tránsito, la inscripción de un vehículo motorizado en el Registro respectivo opera como tradición del bien.',
+    options: ['Verdadero', 'Falso'],
+    correct: 1,
+    tip: 'FALSO. La legislación especial (Ley 18.290) estableció que la tradición de vehículos motorizados terrestres se rige por las reglas generales para bienes muebles (art. 684 C.C.), no por inscripción registral. La inscripción es una presunción de dominio, no un requisito de la tradición ni del acto respectivo.'
+  },
+  {
+    type: 'tf',
+    text: '¿Verdadero o Falso? La servidumbre de alcantarillado en predios urbanos se excepciona de la regla general de tradición del derecho real de servidumbre, efectuándose por inscripción en el Conservador.',
+    options: ['Verdadero', 'Falso'],
+    correct: 0,
+    tip: 'VERDADERO. La Ley 6.977 estableció una excepción: la servidumbre de alcantarillado en predios urbanos retorna a la regla del art. 686 (inscripción en el Conservador), a diferencia de la regla general para servidumbres establecida en el art. 698 C.C.'
+  },
+  {
+    type: 'tf',
+    text: '¿Verdadero o Falso? Los bienes nacionales de uso público son aquellos cuyo dominio pertenece a la nación toda, pero su uso es exclusivo del Estado y no de los particulares.',
+    options: ['Verdadero', 'Falso'],
+    correct: 1,
+    tip: 'FALSO. El art. 589 C.C. define los bienes nacionales de uso público como aquellos cuyo dominio pertenece a la nación toda Y cuyo uso pertenece a todos los habitantes (calles, plazas, puentes, caminos, mar adyacente). Si el uso fuera exclusivo del Estado, serían bienes fiscales.'
+  },
+  {
+    type: 'tf',
+    text: '¿Verdadero o Falso? El Código Civil chileno define expresamente lo que es un "bien".',
+    options: ['Verdadero', 'Falso'],
+    correct: 1,
+    tip: 'FALSO. El Código no define "bien", sino que en el art. 565 se limita a señalar en qué consisten los bienes (cosas corporales e incorporales), absteniéndose de la discusión doctrinaria sobre si cosa y bien son sinónimos o si guardan relación de género a especie.'
+  },
+  {
+    type: 'tf',
+    text: '¿Verdadero o Falso? El dominio se extingue por el mero transcurso del tiempo sin ejercerlo.',
+    options: ['Verdadero', 'Falso'],
+    correct: 1,
+    tip: 'FALSO. El dominio es perpetuo: no se extingue por el solo transcurso del tiempo o por no ejercerlo. El titular puede perder el derecho solo cuando un tercero posee la cosa y gana el dominio por prescripción adquisitiva (art. 2517 C.C.).'
+  },
+  {
+    type: 'tf',
+    text: '¿Verdadero o Falso? El sistema registral chileno es un registro "real", es decir, organizado en torno a cada predio.',
+    options: ['Verdadero', 'Falso'],
+    correct: 1,
+    tip: 'FALSO. Nuestro sistema es personal: se organiza en torno a los nombres de las personas que intervienen en los actos, no en fichas por predios. Un registro real (como el alemán) permite ver de un golpe de vista toda la historia jurídica de un predio; el nuestro obliga a rastrear por los nombres de propietarios sucesivos.'
+  },
+  {
+    type: 'tf',
+    text: '¿Verdadero o Falso? La posesión, según el art. 700 C.C., se define como la tenencia de una cosa determinada con ánimo de señor o dueño.',
+    options: ['Verdadero', 'Falso'],
+    correct: 0,
+    tip: 'VERDADERO. El art. 700 inc. 1° define la posesión exactamente así: "es la tenencia de una cosa determinada con ánimo de señor o dueño, sea que el dueño o el que se da por tal tenga la cosa por sí mismo, o por otra persona que la tenga en lugar y a nombre de él". Los elementos son: corpus (tenencia) y animus (ánimo de señor o dueño).'
+  }
+];
+
+let currentQ = 0;
+let score = 0;
+let userAnswers = [];
+let answered = false;
+
+function startQuiz() {
+  document.getElementById('intro-screen').style.display = 'none';
+  document.getElementById('quiz-screen').style.display = 'block';
+  document.getElementById('score-pill').style.display = 'flex';
+  currentQ = 0;
+  score = 0;
+  userAnswers = [];
+  renderQuestion();
+}
+
+function renderQuestion() {
+  answered = false;
+  const q = QUESTIONS[currentQ];
+  const total = QUESTIONS.length;
+
+  // Progress
+  const pct = Math.round((currentQ / total) * 100);
+  document.getElementById('q-counter').textContent = `Pregunta ${currentQ + 1} de ${total}`;
+  document.getElementById('q-pct').textContent = pct + '%';
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('score-display').textContent = `${score} / ${currentQ}`;
+
+  // Badge
+  const badge = document.getElementById('q-badge');
+  if (q.type === 'tf') {
+    badge.textContent = 'Verdadero / Falso';
+    badge.className = 'q-type-badge vf';
+  } else {
+    badge.textContent = 'Selección múltiple';
+    badge.className = 'q-type-badge';
+  }
+
+  document.getElementById('q-number').textContent = `Pregunta ${currentQ + 1}`;
+  document.getElementById('q-text').textContent = q.text;
+
+  // Feedback
+  const fb = document.getElementById('feedback');
+  fb.className = 'feedback';
+  fb.innerHTML = '';
+
+  // Options
+  const container = document.getElementById('options-container');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+  q.options.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option-btn';
+    btn.innerHTML = `<span class="opt-letter">${q.type === 'tf' ? (i === 0 ? 'V' : 'F') : letters[i]}</span><span>${opt}</span>`;
+    btn.onclick = () => selectAnswer(i);
+    container.appendChild(btn);
+  });
+
+  // Next btn
+  const nextBtn = document.getElementById('btn-next');
+  nextBtn.className = 'btn-next';
+  nextBtn.textContent = currentQ === QUESTIONS.length - 1 ? 'Ver resultados →' : 'Siguiente pregunta →';
+
+  // Animate card
+  const card = document.getElementById('question-card');
+  card.style.animation = 'none';
+  void card.offsetWidth;
+  card.style.animation = 'slideUp 0.35s ease both';
+}
+
+function selectAnswer(idx) {
+  if (answered) return;
+  answered = true;
+
+  const q = QUESTIONS[currentQ];
+  const isCorrect = idx === q.correct;
+
+  userAnswers.push({ questionIdx: currentQ, selected: idx, correct: isCorrect });
+  if (isCorrect) score++;
+
+  // Style buttons
+  const btns = document.querySelectorAll('.option-btn');
+  btns.forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === idx && isCorrect) btn.classList.add('correct');
+    else if (i === idx && !isCorrect) btn.classList.add('wrong');
+    if (i === q.correct && !isCorrect) btn.classList.add('reveal-correct');
+  });
+
+  // Feedback
+  const fb = document.getElementById('feedback');
+  if (isCorrect) {
+    fb.className = 'feedback correct-fb show';
+    fb.innerHTML = `<strong>✅ ¡Correcto!</strong> — ${q.tip}`;
+  } else {
+    const letters = ['A', 'B', 'C', 'D', 'V', 'F'];
+    const correctLetter = q.type === 'tf' ? (q.correct === 0 ? 'V' : 'F') : letters[q.correct];
+    fb.className = 'feedback wrong-fb show';
+    fb.innerHTML = `<strong>❌ Incorrecto.</strong> La respuesta correcta era <strong>${correctLetter}) ${q.options[q.correct]}</strong>.<br><br>💡 <em>${q.tip}</em>`;
+  }
+
+  document.getElementById('score-display').textContent = `${score} / ${currentQ + 1}`;
+  document.getElementById('btn-next').classList.add('show');
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= QUESTIONS.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quiz-screen').style.display = 'none';
+  document.getElementById('score-pill').style.display = 'none';
+
+  const total = QUESTIONS.length;
+  const pct = Math.round((score / total) * 100);
+
+  // Ring animation
+  const circumference = 263.9;
+  const offset = circumference - (pct / 100) * circumference;
+  setTimeout(() => {
+    document.getElementById('ring-fill').style.strokeDashoffset = offset;
+  }, 200);
+
+  document.getElementById('final-score-num').textContent = score;
+  document.getElementById('final-score-denom').textContent = `de ${total}`;
+  document.getElementById('stat-correct').textContent = score;
+  document.getElementById('stat-wrong').textContent = total - score;
+  document.getElementById('stat-pct').textContent = pct + '%';
+
+  // Level
+  let level, title, msg, levelClass;
+  if (pct < 40) {
+    level = 'Principiante'; levelClass = 'level-principiante';
+    title = 'Tienes margen para mejorar';
+    msg = 'Revisa con calma los conceptos fundamentales: clasificación de bienes, diferencia entre derechos reales y personales, y el sistema de tradición.';
+  } else if (pct < 60) {
+    level = 'En Desarrollo'; levelClass = 'level-principiante';
+    title = 'Buen intento, sigue adelante';
+    msg = 'Tienes las bases pero aún hay conceptos que afianzar. Revisa especialmente el Conservador de Bienes Raíces y la posesión.';
+  } else if (pct < 80) {
+    level = 'Intermedio'; levelClass = 'level-intermedio';
+    title = 'Buen manejo del material';
+    msg = 'Demuestras un conocimiento sólido. Repasa los detalles de la cesión de derechos hereditarios y los sistemas registrales comparados.';
+  } else if (pct < 95) {
+    level = 'Avanzado'; levelClass = 'level-avanzado';
+    title = '¡Excelente dominio!';
+    msg = 'Conoces muy bien la materia. Presta atención a los matices finos que diferenciaron algunas respuestas.';
+  } else {
+    level = 'Experto'; levelClass = 'level-experto';
+    title = '¡Perfecto! Resultado impecable';
+    msg = '¡Dominas completamente el material de Los Bienes! Estás listo para cualquier evaluación.';
+  }
+
+  document.getElementById('level-badge').textContent = level;
+  document.getElementById('level-badge').className = 'level-badge ' + levelClass;
+  document.getElementById('result-title').textContent = title;
+  document.getElementById('result-msg').textContent = msg;
+
+  // Ring color by level
+  const ringFill = document.getElementById('ring-fill');
+  if (pct < 60) ringFill.style.stroke = '#fbbf24';
+  else if (pct < 80) ringFill.style.stroke = '#4f7eff';
+  else if (pct < 95) ringFill.style.stroke = '#a78bff';
+  else ringFill.style.stroke = '#34d399';
+
+  // Review
+  const container = document.getElementById('review-container');
+  container.innerHTML = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  userAnswers.forEach(ans => {
+    const q = QUESTIONS[ans.questionIdx];
+    const div = document.createElement('div');
+    div.className = 'review-item ' + (ans.correct ? 'correct-item' : 'wrong-item');
+
+    const userLetter = q.type === 'tf'
+      ? (ans.selected === 0 ? 'V' : 'F')
+      : letters[ans.selected];
+    const correctLetter = q.type === 'tf'
+      ? (q.correct === 0 ? 'V' : 'F')
+      : letters[q.correct];
+
+    div.innerHTML = `
+      <div class="ri-header">
+        <div class="ri-icon ${ans.correct ? 'ok' : 'fail'}">${ans.correct ? '✓' : '✗'}</div>
+        <div style="flex:1">
+          <div class="ri-q">${q.text}</div>
+          ${ans.correct
+            ? `<div class="ri-congrats">✅ Correctamente respondida: <strong>${correctLetter}) ${q.options[q.correct]}</strong></div>`
+            : `<div class="ri-answer">
+                Tu respuesta: <span class="user-ans">${userLetter}) ${q.options[ans.selected]}</span><br>
+                Respuesta correcta: <span class="correct-ans">${correctLetter}) ${q.options[q.correct]}</span>
+               </div>
+               <div class="ri-tip">💡 ${q.tip}</div>`
+          }
+        </div>
+      </div>`;
+    container.appendChild(div);
+  });
+
+  document.getElementById('results-screen').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function restartQuiz() {
+  document.getElementById('results-screen').style.display = 'none';
+  startQuiz();
+}
+</script>
+</body>
+</html>
